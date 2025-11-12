@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmartClass — Timetable</title>
+    <style>
+      :root{--brand:#3b5cff;--muted:#6b7280;--card:#ffffff}
+      *{box-sizing:border-box}
+      body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;color:#222;background:#f3f4f6}
+      .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:#fff;box-shadow:0 1px 0 rgba(16,24,40,.03);position:sticky;top:0;z-index:10}
+      .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--brand)}
+      .nav{display:flex;gap:18px;align-items:center}
+      .nav a{color:#374151;text-decoration:none;font-weight:600}
+      .hero{background:linear-gradient(rgba(6,8,14,.6),rgba(6,8,14,.45)),url('') center/cover no-repeat;padding:72px 20px;text-align:center;color:#fff}
+      .hero h1{font-size:40px;margin:0 0 12px}
+      .hero p{margin:0 auto 20px;max-width:720px;color:rgba(255,255,255,.9)}
+      .container{max-width:1100px;margin:32px auto;padding:0 18px}
+      .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:26px}
+      .card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 20px rgba(16,24,40,.06)}
+      .card h3{margin:0 0 6px;font-size:14px;color:var(--muted)}
+      .card p{margin:0;font-weight:700;color:#111}
+      .timetable{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 20px rgba(16,24,40,.06)}
+      table{width:100%;border-collapse:collapse}
+      th,td{padding:12px 10px;border-bottom:1px solid #eef2f7;text-align:left}
+      th{background:#fbfdff;color:#374151;font-weight:700}
+      .slot{background:linear-gradient(90deg,#eef2ff,#fff);border-radius:8px;padding:6px 10px;display:inline-block}
+      .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+      .btn{background:var(--brand);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+      .btn.secondary{background:#fff;color:var(--brand);border:1px solid rgba(59,92,255,.12)}
+      footer{padding:22px;text-align:center;color:#6b7280}
+      @media (max-width:700px){.hero h1{font-size:28px}}
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="" alt="logo" style="width:28px;height:28px;border-radius:6px;background:linear-gradient(90deg,#f59e0b,#ef4444)">SmartClass
+      </div>
+      <nav class="nav">
+        <a href="Homepage.html">Dashboard</a>
+        <a href="Timetable.html" style="color:var(--brand)">Timetable</a>
+        <a href="Faclogin.html">Classrooms</a>
+        <a href="Adminlogin.html">Schedule</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <h1>Timetable & Schedule</h1>
+        <p>View and manage weekly class schedules. Filter by department, class, or faculty and export the timetable as PDF.</p>
+        <div style="margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a class="btn" href="#timetable">View Timetable</a>
+          <a class="btn secondary" href="#">Download PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <div class="cards">
+        <div class="card">
+          <h3>Week</h3>
+          <p style="font-size:18px">Mon — Fri</p>
+        </div>
+        <div class="card">
+          <h3>Active Schedules</h3>
+          <p style="font-size:18px">4 Running</p>
+        </div>
+        <div class="card">
+          <h3>Departments</h3>
+          <p style="font-size:18px">Computer Science</p>
+        </div>
+        <div class="card">
+          <h3>Current Day</h3>
+          <p style="font-size:18px">Wednesday</p>
+        </div>
+      </div>
+
+      <section id="timetable" class="timetable">
+        <div class="toolbar">
+          <label style="color:#374151;font-weight:600">View:</label>
+          <select aria-label="Select class" style="padding:8px;border-radius:8px;border:1px solid #e6edf3">
+            <option>All Classes</option>
+            <option>BSc CS - Year 1</option>
+            <option>Diploma - Year 2</option>
+          </select>
+          <a class="btn secondary" href="#">Share</a>
+          <a class="btn" href="#">Export</a>
+        </div>
+
+        <h2 style="margin-top:0;">Weekly Timetable</h2>
+        <div style="overflow:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>09:00 — 10:00</td>
+                <td><span class="slot">Maths — Rm 101<br><small>Prof. Kumar</small></span></td>
+                <td><span class="slot">Physics — Lab A<br><small>Prof. Shah</small></span></td>
+                <td><span class="slot">Programming — Rm 202<br><small>Ms. Rao</small></span></td>
+                <td><span class="slot">Database — Rm 204<br><small>Mr. Mehta</small></span></td>
+                <td><span class="slot">Free</span></td>
+              </tr>
+              <tr>
+                <td>10:15 — 11:15</td>
+                <td><span class="slot">Programming — Rm 202<br><small>Ms. Rao</small></span></td>
+                <td><span class="slot">Maths — Rm 101<br><small>Prof. Kumar</small></span></td>
+                <td><span class="slot">Lab — Lab B<br><small>Tech Team</small></span></td>
+                <td><span class="slot">OS — Rm 203<br><small>Mr. Singh</small></span></td>
+                <td><span class="slot">Elective — Rm 301<br><small>Ms. Patel</small></span></td>
+              </tr>
+              <tr>
+                <td>11:30 — 12:30</td>
+                <td colspan="2"><span class="slot">Guest Lecture — Auditorium<br><small>Visiting Faculty</small></span></td>
+                <td><span class="slot">Database — Rm 204<br><small>Mr. Mehta</small></span></td>
+                <td><span class="slot">Free</span></td>
+                <td><span class="slot">Sports</span></td>
+              </tr>
+              <tr>
+                <td>14:00 — 15:00</td>
+                <td><span class="slot">Tutorial — Rm 120<br><small>Assistants</small></span></td>
+                <td><span class="slot">Lab — Lab A<br><small>Lab Asst.</small></span></td>
+                <td><span class="slot">Programming — Rm 202<br><small>Ms. Rao</small></span></td>
+                <td><span class="slot">Workshop — Rm 401<br><small>Team</small></span></td>
+                <td><span class="slot">Free</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> SmartClass — Timetable. All rights reserved.
+      <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+    </footer>
+  </body>
+</html>

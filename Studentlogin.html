@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartClass Student Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* --- CSS Variables --- */
+    :root {
+      --primary-blue: #2b2bff;
+      --dark-blue: #1d1dc0;
+      --background-overlay-color: rgba(4, 30, 60, 0.75); 
+      --text-color: #333;
+      --light-gray: #f4f4f4;
+      --border-color: #ccc;
+    }
+
+    /* --- General Reset & Typography --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* --- Background & Overlay --- */
+    .login-bg {
+      background-image: url('https://images.unsplash.com/photo-1552581234-26160f608093?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--background-overlay-color);
+      z-index: 1;
+    }
+
+    /* --- Header --- */
+    .header {
+      position: relative;
+      z-index: 10;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: bold;
+      margin-right: 15px;
+    }
+
+    .portal-tag {
+      font-size: 12px;
+      font-weight: 500;
+      border-left: 1px solid rgba(255, 255, 255, 0.5);
+      padding-left: 15px;
+    }
+
+    .home-link {
+      text-decoration: none;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.8;
+      transition: opacity 0.3s;
+    }
+
+    .home-link:hover {
+      opacity: 1;
+    }
+
+    /* --- Main Content --- */
+    .main-content {
+      position: relative;
+      z-index: 10;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .content-wrapper {
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .content-wrapper {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+
+    /* --- Left Info Panel --- */
+    .info-panel {
+      padding: 40px 60px;
+      color: white;
+      max-width: 500px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    
+    @media (min-width: 1024px) {
+      .info-panel {
+        text-align: left;
+        margin-bottom: 0;
+      }
+    }
+
+    .info-panel h2 {
+      font-size: 56px; 
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .info-panel p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    .info-list li {
+      font-size: 15px;
+      font-weight: 500;
+      padding: 8px 0;
+      opacity: 0.9;
+    }
+
+    .info-list li::before {
+      content: '📘 ';
+      margin-right: 8px;
+    }
+
+    /* --- Login Card --- */
+    .login-card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card-content {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .icon-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+      background: rgba(43, 43, 255, 0.1);
+      margin-bottom: 15px;
+    }
+
+    .card-header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-color);
+      margin-bottom: 5px;
+    }
+
+    .card-header p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* --- Form Elements --- */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-color);
+      margin-bottom: 5px;
+    }
+
+    .input-container {
+      position: relative;
+    }
+
+    .input-container input {
+      width: 100%;
+      padding: 10px 15px 10px 40px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-container input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(43, 43, 255, 0.2);
+    }
+
+    .input-container svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 18px;
+      width: 18px;
+      color: #999;
+    }
+
+    /* --- Options --- */
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      color: #555;
+    }
+
+    .remember-me input[type="checkbox"] {
+      margin-right: 8px;
+      accent-color: var(--primary-blue);
+    }
+
+    .forgot-link {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: var(--dark-blue);
+    }
+
+    /* --- Submit Button --- */
+    .submit-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      background-color: var(--primary-blue);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 10px rgba(43, 43, 255, 0.3);
+    }
+
+    .submit-btn:hover {
+      background-color: var(--dark-blue);
+    }
+
+    /* --- Access Links --- */
+    .access-links {
+        margin-top: 30px;
+        text-align: center;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .access-links a {
+        text-decoration: none;
+        font-weight: 600;
+        margin: 0 5px;
+        transition: opacity 0.2s;
+    }
+
+    .access-links a:hover {
+        opacity: 0.7;
+    }
+
+    .access-links .admin-link {
+        color: #e53e3e;
+    }
+
+    .access-links .staff-link {
+        color: #38a169;
+    }
+
+    /* --- Message Box --- */
+    .message-box {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      display: none;
+    }
+
+    .message-box.success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .message-box.error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .message-box.info {
+      background-color: #cce5ff;
+      color: #004085;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-bg">
+    <header class="header">
+      <div class="logo-container">
+        <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 512 512" fill="white">
+          <path d="M480 32C480 14.33 465.7 0 448 0H64C46.33 0 32 14.33 32 32C32 49.67 46.33 64 64 64V171.3C64 213.9 97.46 251.3 140.7 255.8C139.7 266.3 139.7 277.8 140.7 288.2C97.46 292.7 64 330.1 64 372.7V480C64 497.7 78.33 512 96 512H416C433.7 512 448 497.7 448 480V372.7C448 330.1 414.5 292.7 371.3 288.2C372.3 277.8 372.3 266.3 371.3 255.8C414.5 251.3 448 213.9 448 171.3V64C465.7 64 480 49.67 480 32ZM256 32C288.7 32 320 57.8 320 89.4V256H192V89.4C192 57.8 223.3 32 256 32Z"/>
+        </svg>
+        <span class="logo-text">SmartClass Student</span>
+        <span class="portal-tag">Student Portal</span>
+      </div>
+      <a href="#" class="home-link">Back to Home</a>
+    </header>
+
+    <main class="main-content">
+      <div class="content-wrapper">
+        
+        <!-- Left Info -->
+        <div class="info-panel">
+          <h2>Student Access Portal</h2>
+          <p>Access your personalized academic dashboard. View schedules, track attendance, access course materials, and stay connected with your academic journey.</p>
+          <ul class="info-list">
+            <li>Personal Class Schedule</li>
+            <li>Course Materials & Resources</li>
+            <li>Grades & Progress Tracking</li>
+          </ul>
+        </div>
+
+        <!-- Right Login -->
+        <div class="login-card">
+          <div class="card-content">
+            <form id="student-login-form">
+              <div class="card-header">
+                <div class="icon-circle">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 512 512" fill="var(--primary-blue)">
+                    <path d="M480 32C480 14.33 465.7 0 448 0H64C46.33 0 32 14.33 32 32C32 49.67 46.33 64 64 64V171.3C64 213.9 97.46 251.3 140.7 255.8C139.7 266.3 139.7 277.8 140.7 288.2C97.46 292.7 64 330.1 64 372.7V480C64 497.7 78.33 512 96 512H416C433.7 512 448 497.7 448 480V372.7C448 330.1 414.5 292.7 371.3 288.2C372.3 277.8 372.3 266.3 371.3 255.8C414.5 251.3 448 213.9 448 171.3V64C465.7 64 480 49.67 480 32ZM256 32C288.7 32 320 57.8 320 89.4V256H192V89.4C192 57.8 223.3 32 256 32Z"/>
+                  </svg>
+                </div>
+                <h1>Student Login</h1>
+                <p>Access your student dashboard</p>
+              </div>
+
+              <div class="form-group">
+                <label for="student-id">Student ID</label>
+                <div class="input-container">
+                  <input type="text" id="student-id" placeholder="Enter student ID" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="semester">Current Semester</label>
+                <div class="input-container">
+                  <input type="text" id="semester" placeholder="Select current semester" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-container">
+                  <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+              </div>
+
+              <div class="options">
+                <div class="remember-me">
+                  <input id="remember-me" type="checkbox">
+                  <label for="remember-me">Remember me</label>
+                </div>
+                <a href="#" class="forgot-link">Forgot Password?</a>
+              </div>
+
+              <button type="submit" class="submit-btn">
+                Access Student Portal
+              </button>
+
+              <div id="login-message" class="message-box"></div>
+            </form>
+          </div>
+
+          <div class="access-links">
+            Need different access level? 
+            <a href="Adminlogin.html" class="admin-link">Admin Login</a> | 
+            <a href="faclogin.html" class="staff-link">Staff Login</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // --- JavaScript for Form Handling ---
+    document.getElementById('student-login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const studentId = document.getElementById('student-id').value;
+      const semester = document.getElementById('semester').value;
+      const password = document.getElementById('password').value;
+      const messageBox = document.getElementById('login-message');
+
+      function showMessage(text, type) {
+          messageBox.textContent = text;
+          messageBox.className = 'message-box ' + type;
+          messageBox.style.display = 'block';
+      }
+
+      if (studentId.trim() && semester.trim() && password.trim()) {
+        // ✅ Fixed the syntax issue here
+        showMessage(`Attempting login for Student ID: ${studentId}...`, 'info');
+
+        setTimeout(() => {
+          showMessage('Login successful! Welcome to your dashboard.', 'success');
+          console.log("Student Login successful. Ready to redirect.");
+        }, 1500);
+
+      } else {
+        showMessage('Please fill out all required fields to proceed.', 'error');
+      }
+    });
+
+    document.getElementById('semester').addEventListener('focus', function() {
+        this.placeholder = 'e.g., Fall 2024, Spring 2025...';
+    });
+    document.getElementById('semester').addEventListener('blur', function() {
+        this.placeholder = 'Select current semester';
+    });
+  </script>
+</body>
+</html>

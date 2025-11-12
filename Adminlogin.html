@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartClass Admin Portal - Login</title>
+    <style>
+        /* Base Styling */
+        :root {
+            --primary-color: #cb2026; /* Deep Red for the button */
+            --secondary-color: #f0f0f0; /* Light background */
+            --text-dark: #333;
+            --text-light: #fff;
+            --font-family: 'Inter', sans-serif;
+        }
+
+        /* Using a simple system font fallback, as custom fonts like Inter require import */
+        body {
+            font-family: Arial, sans-serif; 
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- Header/Navigation --- */
+        .header {
+            background-color: var(--text-light);
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+            z-index: 10; /* Ensure header is above the main content */
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-color);
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 8px;
+            color: var(--text-light);
+        }
+
+        .back-to-home a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-to-home a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Main Layout --- */
+        .main-container {
+            flex-grow: 1;
+            display: flex;
+            position: relative;
+            background-color: var(--secondary-color);
+        }
+
+        /* Background Image Container */
+        .background-image-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .background-image {
+            width: 100%;
+            height: 100%;
+            /* Placeholder for the office image */
+            background: url('https://placehold.co/1920x1080/7e7e7e/ffffff?text=Modern+Office+Background') no-repeat center center/cover;
+            /* Apply blur and scale to make the image appear less sharp */
+            filter: blur(4px);
+            transform: scale(1.05);
+            position: absolute;
+        }
+
+        /* --- Left Section (Portal Info) --- */
+        .portal-info-section {
+            flex: 1;
+            padding: 60px 80px;
+            position: relative;
+            z-index: 5; /* Above the background but below the form */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: var(--text-light);
+        }
+
+        /* Dark Overlay for Readability */
+        .portal-info-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.45); /* Dark semi-transparent overlay */
+            z-index: -1;
+        }
+
+        .portal-title {
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            max-width: 400px;
+        }
+
+        .portal-description {
+            font-size: 16px;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .feature-icon {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+
+
+        /* --- Right Section (Login Card) --- */
+        .login-form-section {
+            width: 500px; /* Fixed width for the form card */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 15; /* Ensure the form is always on top */
+        }
+        
+        /* The White Login Card */
+        .login-card {
+            background-color: var(--text-light);
+            padding: 50px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-icon {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .login-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Form Fields */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 0 15px;
+            transition: border-color 0.3s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(203, 32, 38, 0.2);
+        }
+
+        .input-icon {
+            color: #888;
+            margin-right: 10px;
+        }
+
+        .input-wrapper input {
+            flex-grow: 1;
+            padding: 12px 0;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+        
+        /* Checkbox and Reset Link */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            color: #666;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+            accent-color: var(--primary-color);
+        }
+
+        .reset-password a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .reset-password a:hover {
+            opacity: 0.8;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .submit-btn:hover {
+            background-color: #a71b1f; /* Darker red on hover */
+        }
+        
+        .submit-btn-icon {
+            margin-right: 10px;
+        }
+
+        /* Footer Links */
+        .other-access {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        .other-access p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .access-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 10px;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom-color 0.3s;
+        }
+
+        .access-links a:hover {
+            border-bottom-color: var(--primary-color);
+        }
+
+        /* --- Responsiveness (Tablet/Mobile) --- */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .portal-info-section {
+                flex-grow: 0;
+                height: 40vh;
+                padding: 40px 20px;
+                text-align: center;
+            }
+
+            .portal-info-section::before {
+                 /* Make the overlay darker on mobile for better text contrast */
+                background: rgba(0, 0, 0, 0.65);
+            }
+
+            .portal-title, .portal-description {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .features-list {
+                display: none; /* Hide features list on smaller screens to save space */
+            }
+
+            .login-form-section {
+                width: 100%;
+                padding: 40px 20px;
+                flex-grow: 1;
+                /* Ensure the form card is not wider than the viewport */
+            }
+            
+            .login-card {
+                padding: 30px 25px;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .header {
+                padding: 10px 20px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .portal-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">🔑</div>
+            SmartClass Admin Portal
+        </div>
+        <div class="back-to-home">
+            <a href="#">Back to Home</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="main-container">
+
+        <!-- Background Image Wrapper -->
+        <div class="background-image-wrapper">
+            <div class="background-image"></div>
+        </div>
+
+        <!-- Left Section: Portal Information -->
+        <section class="portal-info-section">
+            <h1 class="portal-title">Administrator Access Portal</h1>
+            <p class="portal-description">
+                Complete system-wide management capabilities. Access all administrative functions: user management, system configuration, and comprehensive analytics.
+            </p>
+
+            <ul class="features-list">
+                <li><span class="feature-icon">✅</span> Full Functional Access & Control</li>
+                <li><span class="feature-icon">👤</span> User Management & Permissions</li>
+                <li><span class="feature-icon">📈</span> Advanced Analytics & Reports</li>
+            </ul>
+        </section>
+
+        <!-- Right Section: Login Form -->
+        <section class="login-form-section">
+            <div class="login-card">
+                <div class="card-header">
+                    <div class="login-icon">
+                        <!-- Unicode for person icon -->
+                        &#128100;
+                    </div>
+                    <h2 class="login-title">Administrator Login</h2>
+                    <p class="login-subtitle">Access the administrative control panel</p>
+                </div>
+
+                <form id="login-form">
+                    <!-- Administrator ID Field -->
+                    <div class="form-group">
+                        <label for="admin-id">Administrator ID</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">&#128100;</span>
+                            <input type="text" id="admin-id" name="admin-id" placeholder="Enter Administrator ID" required>
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">&#128274;</span>
+                            <input type="password" id="password" name="password" placeholder="Enter secure password" required>
+                        </div>
+                    </div>
+
+                    <!-- Checkbox and Reset Link -->
+                    <div class="form-actions">
+                        <div class="remember-me">
+                            <input type="checkbox" id="keep-signed-in" name="keep-signed-in">
+                            <label for="keep-signed-in">Keep me signed in</label>
+                        </div>
+                        <div class="reset-password">
+                            <a href="#">Reset Password</a>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">
+                        <span class="submit-btn-icon">&#128274;</span>
+                        Access Admin Panel
+                    </button>
+                </form>
+
+                <!-- Footer Links -->
+                <div class="other-access">
+                    <p>Need different access level?</p>
+                    <div class="access-links">
+                        <a href="indexfaclog.html">Staff Login</a>
+                        <a href="indexstulog.html">Student Login</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Stop the default form submission
+
+            const adminId = document.getElementById('admin-id').value;
+            const password = document.getElementById('password').value;
+            const keepSignedIn = document.getElementById('keep-signed-in').checked;
+
+            console.log('--- Login Attempt ---');
+            console.log('Admin ID:', adminId);
+            console.log('Password:', '*'.repeat(password.length)); // Hide real password in console
+            console.log('Keep Signed In:', keepSignedIn);
+
+            // In a real application, you would send this data to your backend server via fetch or XMLHttpRequest
+            // Example: fetch('/api/login', { method: 'POST', body: JSON.stringify({ adminId, password }) })
+            
+            // For this demo, we just log a successful attempt
+            const message = document.createElement('div');
+            message.textContent = 'Login button pressed! Check the console for data.';
+            message.style.cssText = 'padding: 10px; background-color: #e6f7d5; color: #389e0d; border-radius: 4px; margin-top: 20px; text-align: center;';
+            
+            const card = document.querySelector('.login-card');
+            // Remove previous message if it exists
+            const existingMessage = card.querySelector('div[style*="background-color"]');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            card.appendChild(message);
+        });
+    </script>
+</body>
+</html>
